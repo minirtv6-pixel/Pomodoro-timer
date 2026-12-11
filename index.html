@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Помодоро-таймер для учебы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__top">
+      <h1 class="app__title">Помодоро</h1>
+      <div class="app__controls">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Переключить тему" title="Переключить тему">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" class="icon-btn" id="soundBtn" aria-label="Включить или выключить звук" title="Звук">
+          <span id="soundIcon" aria-hidden="true">🔔</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="timer-card" aria-labelledby="timer-mode">
+      <div class="modes" role="tablist" aria-label="Режим таймера">
+        <button type="button" class="mode-tab" id="focusTab" role="tab" aria-selected="true">Фокус</button>
+        <button type="button" class="mode-tab" id="breakTab" role="tab" aria-selected="false">Перерыв</button>
+      </div>
+
+      <div class="timer-card__time" id="timeDisplay" role="timer" aria-live="polite">25:00</div>
+
+      <div class="progress" aria-hidden="true">
+        <div class="progress__fill" id="progressFill"></div>
+      </div>
+
+      <div class="timer-card__controls">
+        <button type="button" class="btn btn--big" id="startPauseBtn">Старт</button>
+        <button type="button" class="btn" id="resetBtn">Сброс</button>
+        <button type="button" class="btn" id="skipBtn">Пропустить</button>
+      </div>
+
+      <div class="timer-card__sessions">Завершено сессий фокуса: <span id="sessionCount">0</span></div>
+    </section>
+
+    <section class="settings" aria-labelledby="settings-title">
+      <h2 class="settings__title" id="settings-title">Настройки</h2>
+
+      <div class="settings__row" id="focusSettings">
+        <div class="settings__label">Длительность фокуса</div>
+        <div class="settings__fields">
+          <label class="field">
+            <span>мин</span>
+            <input type="number" id="focusMinutes" min="0" max="180" value="25">
+          </label>
+          <label class="field">
+            <span>сек</span>
+            <input type="number" id="focusSeconds" min="0" max="59" value="0">
+          </label>
+        </div>
+      </div>
+
+      <div class="settings__row" id="breakSettings">
+        <div class="settings__label">Длительность перерыва</div>
+        <div class="settings__fields">
+          <label class="field">
+            <span>мин</span>
+            <input type="number" id="breakMinutes" min="0" max="180" value="5">
+          </label>
+          <label class="field">
+            <span>сек</span>
+            <input type="number" id="breakSeconds" min="0" max="59" value="0">
+          </label>
+        </div>
+      </div>
+
+      <div class="settings__row">
+        <div class="settings__label">Звук по окончании</div>
+        <button type="button" class="btn btn--mini" id="soundToggle">Вкл</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
